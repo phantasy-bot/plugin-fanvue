@@ -1,49 +1,44 @@
 {
   "name": "@phantasy/plugin-fanvue",
   "version": "2.0.0",
-  "private": true,
-  "description": "Fanvue creator-business integration plugin for Phantasy.",
+  "description": "Installable Fanvue creator-business plugin surface for Phantasy",
   "license": "MIT",
-  "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
+      "require": "./dist/index.js",
+      "import": "./dist/index.js"
     }
   },
   "files": [
     "dist",
     "README.md",
     "LICENSE",
-    "SECURITY.md",
-    "phantasy.plugin.json"
+    "SECURITY.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "keywords": [
+    "ai",
+    "agent",
+    "plugin",
     "fanvue",
-    "creator",
-    "subscriptions",
-    "business"
+    "creator"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/phantasy-bot/plugin-fanvue"
+    "url": "git+https://github.com/phantasy-bot/agent.git"
   },
-  "homepage": "https://github.com/phantasy-bot/plugin-fanvue",
-  "scripts": {
-    "build": "tsup",
-    "typecheck": "tsc --noEmit"
+  "bugs": {
+    "url": "https://github.com/phantasy-bot/agent/issues"
   },
-  "peerDependencies": {
+  "homepage": "https://github.com/phantasy-bot/agent#readme",
+  "dependencies": {
     "@phantasy/agent": "^2.0.0"
-  },
-  "devDependencies": {
-    "@types/node": "^24.0.0",
-    "tsup": "^8.0.0",
-    "typescript": "^5.9.2"
   },
   "phantasy": {
     "displayName": "Fanvue",
@@ -72,8 +67,7 @@
       "keywords": [
         "fanvue",
         "creator",
-        "subscriptions",
-        "business"
+        "subscriptions"
       ]
     },
     "configSchema": {
@@ -82,6 +76,12 @@
         "enabled": {
           "type": "boolean",
           "default": true
+        },
+        "accessToken": {
+          "type": "string"
+        },
+        "creatorHandle": {
+          "type": "string"
         }
       }
     }

@@ -15,11 +15,12 @@
   "permissions": [
     "internet"
   ],
+  "dependencies": [],
   "visibility": "public",
   "repoUrl": "https://github.com/phantasy-bot/plugin-fanvue",
-  "sourceOfTruth": "standalone-repo",
-  "syncMode": "scaffold-package",
-  "phase": "scaffold-only",
+  "sourceOfTruth": "monorepo-wrapper",
+  "syncMode": "dist-package",
+  "phase": "wrapper-package",
   "repoExists": true,
   "npmPublished": false,
   "phantasy": {
@@ -36,6 +37,7 @@
     "permissions": [
       "internet"
     ],
+    "pluginDependencies": [],
     "platforms": [
       "node"
     ],
@@ -63,5 +65,5 @@
       }
     }
   },
-  "exportedAt": "2026-03-15T15:23:37.095Z"
+  "exportedAt": "2026-03-15T17:58:06.218Z"
 }
