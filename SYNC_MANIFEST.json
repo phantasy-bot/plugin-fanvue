@@ -18,11 +18,33 @@
   "dependencies": [],
   "visibility": "public",
   "repoUrl": "https://github.com/phantasy-bot/plugin-fanvue",
-  "sourceOfTruth": "monorepo-wrapper",
-  "syncMode": "dist-package",
-  "phase": "wrapper-package",
+  "sourceOfTruth": "standalone-repo",
+  "syncMode": "source-extract",
+  "phase": "source-extracted",
   "repoExists": true,
   "npmPublished": false,
+  "sourceExtract": {
+    "files": [
+      {
+        "sourcePath": "src/plugins/fanvue/index.ts",
+        "targetPath": "src/index.ts"
+      },
+      {
+        "sourcePath": "src/plugins/fanvue/fanvue-plugin.ts",
+        "targetPath": "src/fanvue-plugin.ts"
+      }
+    ],
+    "replacements": [
+      {
+        "from": "import {\n  BasePlugin,\n  type PlatformCapability,\n  type PluginConfig,\n  type PluginTool,\n} from \"@/plugins/base-plugin\";",
+        "to": "import {\n  BasePlugin,\n  type PlatformCapability,\n  type PluginConfig,\n  type PluginTool,\n} from \"@phantasy/agent/plugins\";"
+      },
+      {
+        "from": "import { forwardLegacyCorePluginRoute } from \"@/plugin-runtime\";",
+        "to": "import { forwardLegacyCorePluginRoute } from \"@phantasy/agent/plugin-runtime\";"
+      }
+    ]
+  },
   "phantasy": {
     "displayName": "Fanvue",
     "category": "creator",
@@ -65,5 +87,5 @@
       }
     }
   },
-  "exportedAt": "2026-03-15T17:58:06.218Z"
+  "exportedAt": "2026-03-15T18:31:23.500Z"
 }

@@ -1,17 +1,24 @@
-# @phantasy/plugin-fanvue
+# Fanvue
 
-Installable Fanvue creator-business plugin surface for Phantasy.
+Fanvue creator-business integration plugin for Phantasy.
 
-## Install
+Package: `@phantasy/plugin-fanvue`
+Repo: https://github.com/phantasy-bot/plugin-fanvue
+Phase: `source-extracted`
+
+## Status
+
+This repo is now seeded with real plugin source extracted from the Phantasy monorepo. It is no longer just a blank scaffold, but it may still need seam cleanup before it can become the sole implementation path.
+
+## Development
 
 ```bash
-npm install @phantasy/plugin-fanvue
+npm install
+npm run typecheck
+npm run build
 ```
 
-## Use
+## Extraction Goal
 
-```ts
-import { FanvuePlugin } from "@phantasy/plugin-fanvue";
-```
+Continue removing deep monorepo-only dependencies so releases can happen directly from this repo.
 
-This package wraps the stable `@phantasy/agent/plugin-fanvue` subpath so Fanvue can ship as a first-class plugin package.
