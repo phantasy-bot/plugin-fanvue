@@ -4,12 +4,21 @@ import {
   type PluginConfig,
   type PluginTool,
 } from "@phantasy/agent/plugins";
-import { forwardLegacyCorePluginRoute } from "@phantasy/agent/plugin-runtime";
+import { createPluginModuleLogger } from "@phantasy/agent/plugin-runtime";
 
 type FanvuePluginConfig = PluginConfig & {
   accessToken?: string;
   creatorHandle?: string;
 };
+
+const log = createPluginModuleLogger("FanvuePlugin");
+
+function jsonResponse(body: unknown, status: number = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
 
 export class FanvuePlugin extends BasePlugin implements PlatformCapability {
   name = "fanvue";
@@ -99,7 +108,125 @@ export class FanvuePlugin extends BasePlugin implements PlatformCapability {
     request: Request,
     path: string,
   ): Promise<Response | null> {
-    return forwardLegacyCorePluginRoute("fanvue", request, path);
+    try {
+      if (path === "/status" && request.method === "GET") {
+        const botStatus = await this.getBotStatus();
+        const config = this.getConfigSnapshot();
+        return jsonResponse({
+          enabled: this.isEnabled(),
+          connected: botStatus.connected,
+          streaming: botStatus.streaming || false,
+          creatorHandle: config.creatorHandle || null,
+          error: botStatus.error,
+        });
+      }
+
+      if (path === "/start" && request.method === "POST") {
+        const body = await request.json().catch(() => ({}));
+        await this.onInit({} as never, body.config || {});
+        const result = await this.startBot();
+        return jsonResponse(result, result.success ? 200 : 400);
+      }
+
+      if (path === "/stop" && request.method === "POST") {
+        const result = await this.stopBot();
+        return jsonResponse(result, result.success ? 200 : 400);
+      }
+
+      if (path === "/test" && request.method === "POST") {
+        const { accessToken } = await request.json().catch(() => ({}));
+        if (!accessToken) {
+          return jsonResponse(
+            { success: false, error: "Access token is required" },
+            400,
+          );
+        }
+
+        const response = await fetch("https://fanvue.com/api/user/me", {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+
+        if (!response.ok) {
+          return jsonResponse(
+            { success: false, error: "Invalid access token" },
+            401,
+          );
+        }
+
+        const user = await response.json();
+        return jsonResponse({
+          success: true,
+          connected: true,
+          username: user.username,
+          userId: user.id,
+          message: `Successfully connected as @${user.username}`,
+        });
+      }
+
+      if (path === "/oauth/callback" && request.method === "POST") {
+        const body = await request.json().catch(() => ({}));
+        const { code, redirectUri } = body;
+
+        if (!code) {
+          return jsonResponse(
+            { success: false, error: "Authorization code is required" },
+            400,
+          );
+        }
+
+        const clientId = process.env.FANVUE_CLIENT_ID;
+        const clientSecret = process.env.FANVUE_CLIENT_SECRET;
+
+        if (!clientId || !clientSecret) {
+          return jsonResponse(
+            { success: false, error: "Fanvue OAuth not configured" },
+            500,
+          );
+        }
+
+        const tokenResponse = await fetch("https://fanvue.com/oauth/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            grant_type: "authorization_code",
+            client_id: clientId,
+            client_secret: clientSecret,
+            code,
+            redirect_uri:
+              redirectUri ||
+              "http://localhost:2000/admin/api/plugins/fanvue/oauth/callback",
+          }),
+        });
+
+        if (!tokenResponse.ok) {
+          const details = await tokenResponse.text();
+          return jsonResponse(
+            {
+              success: false,
+              error: "Token exchange failed",
+              details,
+            },
+            400,
+          );
+        }
+
+        return jsonResponse({
+          success: true,
+          tokens: await tokenResponse.json(),
+        });
+      }
+
+      return null;
+    } catch (error) {
+      log.error("Fanvue plugin endpoint failed", {
+        path,
+        error: error instanceof Error ? error.message : String(error),
+      });
+      return jsonResponse(
+        { success: false, error: "Fanvue plugin request failed" },
+        500,
+      );
+    }
   }
 
   private getConfigSnapshot(): FanvuePluginConfig {
