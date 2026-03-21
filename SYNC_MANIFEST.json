@@ -1,0 +1,91 @@
+{
+  "slug": "plugin-fanvue",
+  "packageName": "@phantasy/plugin-fanvue",
+  "displayName": "Fanvue",
+  "description": "Fanvue creator-business integration plugin for Phantasy.",
+  "workspace": "business",
+  "extensionKind": "integration",
+  "category": "creator",
+  "tags": [
+    "fanvue",
+    "creator",
+    "subscriptions",
+    "business"
+  ],
+  "permissions": [
+    "internet"
+  ],
+  "dependencies": [],
+  "visibility": "public",
+  "repoUrl": "https://github.com/phantasy-bot/plugin-fanvue",
+  "sourceOfTruth": "standalone-repo",
+  "syncMode": "source-extract",
+  "phase": "source-extracted",
+  "repoExists": true,
+  "npmPublished": false,
+  "sourceExtract": {
+    "files": [
+      {
+        "sourcePath": "src/plugins/fanvue/index.ts",
+        "targetPath": "src/index.ts"
+      },
+      {
+        "sourcePath": "src/plugins/fanvue/fanvue-plugin.ts",
+        "targetPath": "src/fanvue-plugin.ts"
+      }
+    ],
+    "replacements": [
+      {
+        "from": "import {\n  BasePlugin,\n  type PlatformCapability,\n  type PluginConfig,\n  type PluginTool,\n} from \"@/plugins/base-plugin\";",
+        "to": "import {\n  BasePlugin,\n  type PlatformCapability,\n  type PluginConfig,\n  type PluginTool,\n} from \"@phantasy/agent/plugins\";"
+      },
+      {
+        "from": "\"@/plugin-runtime\"",
+        "to": "\"@phantasy/agent/plugin-runtime\""
+      }
+    ]
+  },
+  "phantasy": {
+    "displayName": "Fanvue",
+    "category": "creator",
+    "tags": [
+      "fanvue",
+      "creator",
+      "subscriptions",
+      "business"
+    ],
+    "workspace": "business",
+    "extensionKind": "integration",
+    "permissions": [
+      "internet"
+    ],
+    "pluginDependencies": [],
+    "platforms": [
+      "node"
+    ],
+    "productionReady": false,
+    "adminSurface": {
+      "tabId": "fanvue",
+      "label": "Fanvue",
+      "section": "business",
+      "workspace": "business",
+      "kind": "generic",
+      "keywords": [
+        "fanvue",
+        "creator",
+        "subscriptions",
+        "business"
+      ]
+    },
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  },
+  "exportedAt": "2026-03-21T21:31:38.198Z"
+}
