@@ -1,0 +1,21 @@
+{
+  "name": "@phantasy/plugin-fanvue",
+  "version": "2.0.1",
+  "description": "Fanvue creator-business integration plugin for Phantasy.",
+  "displayName": "Fanvue",
+  "workspace": "business",
+  "extensionKind": "integration",
+  "adminSurface": {
+    "tabId": "fanvue",
+    "label": "Fanvue",
+    "section": "business",
+    "workspace": "business",
+    "kind": "generic",
+    "keywords": [
+      "fanvue",
+      "creator",
+      "subscriptions",
+      "business"
+    ]
+  }
+}
