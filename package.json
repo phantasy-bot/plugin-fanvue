@@ -1,15 +1,38 @@
 {
   "name": "@phantasy/plugin-fanvue",
-  "version": "1.0.0",
-  "description": "fanvue plugin for Phantasy",
+  "version": "0.2.0-beta",
+  "description": "Fanvue creator automation, messaging, publishing, and revenue tracking for Phantasy.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",
-  "scripts": { "build": "tsc", "test": "vitest run", "prepublishOnly": "npm run build" },
-  "keywords": ["phantasy", "plugin", "fanvue"],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "phantasy",
+    "plugin",
+    "fanvue",
+    "creator",
+    "automation",
+    "revenue"
+  ],
   "author": "Phantasy",
   "license": "BUSL-1.1",
-  "repository": { "type": "git", "url": "https://github.com/phantasy-bot/plugin-fanvue" },
-  "peerDependencies": { "@phantasy/core": "^1.0.0" },
-  "devDependencies": { "@types/node": "^20.10.0", "typescript": "^5.3.0", "vitest": "^1.0.0" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phantasy-bot/plugin-fanvue"
+  },
+  "peerDependencies": {
+    "@phantasy/agent": "^0.1.0-beta",
+    "@phantasy/plugin-sdk": "^0.1.0-beta"
+  },
+  "devDependencies": {
+    "@phantasy/agent": "^0.1.0-beta",
+    "@phantasy/plugin-sdk": "^0.1.0-beta",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
 }
